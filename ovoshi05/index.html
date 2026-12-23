@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ОВОЩИ 05 - Рынок в вашем телефоне</title>
+<meta name="claude:search" content="Демо-сайт оптовых и розничных поставок овощей в Махачкале. Каталог из восьми овощей с ценами-примерами, корзина и отправка заказа в WhatsApp. Светлый кремовый фон, тёмно-зелёный цвет и морковные кнопки.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Оптовые и розничные поставки овощей в Махачкале. Свежие овощи напрямую от производителей.">
+<meta name="theme-color" content="#1f4d2b">
+<style>
+  :root{
+    --cream:#faf5ea;
+    --cream-2:#f3ead6;
+    --card:#fffdf8;
+    --green:#1f4d2b;
+    --green-2:#2e6b3c;
+    --green-soft:#e4eedf;
+    --carrot:#e8742a;
+    --carrot-2:#cf5f17;
+    --ink:#22301f;
+    --muted:#6b7563;
+    --line:#e6dcc6;
+    --radius:18px;
+    --shadow:0 6px 20px rgba(31,77,43,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding-bottom:88px;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{line-height:1.15;margin:0;color:var(--green)}
+  h2{font-size:28px;letter-spacing:-.01em}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--carrot-2);font-weight:700;margin-bottom:8px}
+  section{padding:44px 0}
+  .sub{color:var(--muted);margin:10px 0 0}
+
+  /* Header */
+  header.top{
+    position:sticky;top:0;z-index:30;background:rgba(250,245,234,.94);
+    backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand b{font-size:20px;color:var(--green);letter-spacing:.02em}
+  .brand b span{color:var(--carrot)}
+  .top-call{
+    display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;
+    color:var(--green);border:2px solid var(--green);border-radius:999px;padding:7px 14px;
+  }
+  nav.desk{display:none;gap:22px}
+  nav.desk a{text-decoration:none;color:var(--green);font-weight:600;font-size:15px}
+
+  /* Buttons */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:56px;padding:14px 22px;border-radius:16px;border:0;
+    font:inherit;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;
+    transition:transform .08s ease, background .2s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-main{background:var(--carrot);color:#fff;box-shadow:0 6px 16px rgba(232,116,42,.3)}
+  .btn-main:hover{background:var(--carrot-2)}
+  .btn-wa{background:var(--green);color:#fff}
+  .btn-wa:hover{background:var(--green-2)}
+  .btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+
+  /* Hero */
+  .hero{padding:28px 0 36px;position:relative;overflow:hidden}
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;
+    padding:28px 22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero-card::before{
+    content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:var(--green-soft);
+  }
+  .hero-inner{position:relative}
+  .hero-art{display:flex;justify-content:center;margin-bottom:14px}
+  .hero h1{font-size:46px;font-weight:900;letter-spacing:-.02em;text-align:center}
+  .hero h1 span{color:var(--carrot)}
+  .hero .tag{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;
+  }
+  .hero .tag i{display:block;width:26px;height:2px;background:var(--green);opacity:.5}
+  .slogan{
+    text-align:center;font-size:22px;font-weight:800;color:var(--ink);margin:20px 0 6px;
+  }
+  .hero .lead{text-align:center;color:var(--muted);margin:0 0 22px;font-size:17px}
+  .hero-btns{display:grid;gap:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+  .chip{background:var(--green-soft);color:var(--green);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+
+  /* Catalog */
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+  .prod{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;
+  }
+  .prod .pic{
+    width:84px;height:84px;border-radius:16px;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .prod h3{font-size:20px}
+  .price{margin-top:4px;font-size:18px;font-weight:800;color:var(--ink)}
+  .price small{font-size:13px;font-weight:600;color:var(--muted)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    background:#fdebdc;color:var(--carrot-2);padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+  .bagnote{font-size:13px;color:var(--muted);margin-top:2px}
+  .controls{grid-column:1 / -1;display:grid;gap:10px;margin-top:2px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--cream-2);border-radius:12px;padding:4px;gap:4px}
+  .seg button{
+    border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--muted);
+    padding:10px;border-radius:9px;cursor:pointer;min-height:44px;
+  }
+  .seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+  .step{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  .step button{
+    width:48px;height:48px;border:0;background:transparent;font-size:24px;font-weight:700;color:var(--green);cursor:pointer;
+  }
+  .step button:active{background:var(--green-soft)}
+  .step input{
+    width:54px;height:48px;border:0;text-align:center;font:inherit;font-size:18px;font-weight:700;color:var(--ink);
+    -moz-appearance:textfield;background:transparent;
+  }
+  .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .add{min-height:52px;font-size:17px;border-radius:14px}
+  .add.done{background:var(--green)}
+
+  /* Cart */
+  .cart{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 16px;box-shadow:var(--shadow);margin-top:20px}
+  .empty{text-align:center;color:var(--muted);padding:22px 8px}
+  .empty .btn{max-width:260px;margin:14px auto 0}
+  .citem{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .citem:last-child{border-bottom:0}
+  .citem .mini{width:44px;height:44px;border-radius:12px;background:var(--cream-2);display:flex;align-items:center;justify-content:center}
+  .citem .nm{font-weight:700}
+  .citem .meta{font-size:13px;color:var(--muted)}
+  .citem .sum{font-weight:800;text-align:right;white-space:nowrap}
+  .citem .ctl{grid-column:2 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .citem .step button{width:42px;height:42px;font-size:22px}
+  .citem .step input{width:48px;height:42px;font-size:16px}
+  .rm{border:0;background:transparent;color:var(--carrot-2);font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:8px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:2px solid var(--line)}
+  .total b{font-size:24px;color:var(--green)}
+  .total small{display:block;color:var(--muted);font-size:13px}
+
+  form.order{margin-top:22px;display:grid;gap:14px}
+  label.f{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--green)}
+  label.f input,label.f textarea{
+    font:inherit;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;
+  }
+  label.f textarea{min-height:80px;resize:vertical}
+  label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--green-2)}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .types input{position:absolute;opacity:0;pointer-events:none}
+  .types label{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;
+    border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:800;font-size:18px;color:var(--ink);
+  }
+  .types label small{font-weight:600;font-size:12px;color:var(--muted)}
+  .types input:checked + label{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .err{color:#b3261e;font-size:14px;font-weight:600;min-height:1em}
+  .note{font-size:13px;color:var(--muted);text-align:center}
+
+  /* Business */
+  .biz{background:var(--green);color:#f4f1e6;border-radius:28px;padding:30px 20px}
+  .biz h2,.biz .kicker{color:#fff}
+  .biz .kicker{color:#ffb07a}
+  .biz .sub{color:#cfdccb}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+  .who div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .who svg{flex:none}
+  .perks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+  .perks li{display:flex;gap:10px;align-items:flex-start}
+  .perks li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--carrot);margin-top:8px}
+  .biz .btn-main{box-shadow:none}
+
+  /* Steps */
+  .steps{display:grid;gap:12px;margin-top:22px;counter-reset:s}
+  .stepc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center}
+  .stepc .n{width:52px;height:52px;border-radius:50%;background:var(--carrot);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .stepc h3{font-size:18px}
+  .stepc p{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+  /* Contacts */
+  .contact{display:grid;gap:12px;margin-top:22px}
+  .ci{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:center}
+  .ci .ic{width:46px;height:46px;border-radius:14px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;flex:none}
+  .ci .t{font-size:13px;color:var(--muted);font-weight:600}
+  .ci .v{font-size:18px;font-weight:800;color:var(--green);text-decoration:none}
+  .ci .v.q{color:var(--carrot-2)}
+
+  footer{padding:26px 0 30px;text-align:center;color:var(--muted);font-size:13px}
+  footer b{color:var(--green)}
+
+  /* Sticky cart bar */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(250,245,234,.96);border-top:1px solid var(--line);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transform:translateY(110%);transition:transform .25s ease;
+  }
+  .bar.show{transform:none}
+  .bar a{
+    max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--green);color:#fff;text-decoration:none;border-radius:16px;padding:12px 16px;min-height:56px;font-weight:700;
+  }
+  .bar .cnt{background:var(--carrot);border-radius:999px;padding:2px 10px;font-size:15px;margin-right:8px}
+  .bar .go{font-size:17px}
+
+  .toast{
+    position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:50;
+    background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;
+    transition:all .25s ease;pointer-events:none;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:640px){
+    .grid{grid-template-columns:1fr 1fr}
+    .hero-btns{grid-template-columns:1fr 1fr}
+    .who{grid-template-columns:repeat(4,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .stepc{grid-template-columns:1fr;text-align:left}
+    .contact{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:960px){
+    nav.desk{display:flex}
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .prod{grid-template-columns:1fr}
+    .prod .pic{width:100%;height:120px}
+    .hero h1{font-size:64px}
+    .hero-card{padding:44px 40px}
+    .hero-btns{max-width:560px;margin:0 auto}
+    .cart-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+    .cart-wrap form.order{margin-top:20px}
+    .biz{padding:44px}
+    h2{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG-рисунки овощей -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="v-potato" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="34" rx="22" ry="16" fill="#c99a5b" transform="rotate(-12 32 34)"/>
+      <ellipse cx="28" cy="29" rx="12" ry="6" fill="#dcb47c" opacity=".6" transform="rotate(-12 28 29)"/>
+      <circle cx="22" cy="36" r="1.8" fill="#8f6a39"/><circle cx="38" cy="30" r="1.6" fill="#8f6a39"/>
+      <circle cx="42" cy="40" r="1.8" fill="#8f6a39"/><circle cx="30" cy="42" r="1.4" fill="#8f6a39"/>
+    </symbol>
+    <symbol id="v-onion" viewBox="0 0 64 64">
+      <path d="M32 12c2 6 4 7 10 12 6 5 8 12 6 19-3 9-11 13-16 13S19 52 16 43c-2-7 0-14 6-19 6-5 8-6 10-12z" fill="#d89a4a"/>
+      <path d="M32 14c-1 10-4 18-4 28s2 13 4 14M32 14c1 10 4 18 4 28s-2 13-4 14" stroke="#b5762c" stroke-width="1.6" fill="none"/>
+      <path d="M32 6v9" stroke="#5f8a3a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28 57h8" stroke="#a57847" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v-carrot" viewBox="0 0 64 64">
+      <path d="M42 18 14 56c-1 2 1 3 3 2l34-30z" fill="#e8742a"/>
+      <path d="M26 36l6 3M21 43l5 2M33 29l5 3" stroke="#c45a15" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M44 20c0-8 3-12 6-14-1 5 0 9-2 13M46 22c5-4 10-5 13-3-4 2-7 4-11 5M44 21c-4-5-5-10-3-14 2 4 3 8 5 11" fill="#4f8a32" stroke="#3c6f25" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="v-beet" viewBox="0 0 64 64">
+      <path d="M32 24c11 0 18 7 18 16 0 10-10 15-18 18-8-3-18-8-18-18 0-9 7-16 18-16z" fill="#8b2245"/>
+      <path d="M32 58c0 2 1 4 2 5" stroke="#6b1735" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="26" cy="36" rx="5" ry="3" fill="#b0436a" opacity=".6"/>
+      <path d="M32 25c-2-9-8-14-13-16 1 7 6 12 13 16zM32 25c2-10 8-15 13-17-1 8-6 13-13 17zM32 25V8" fill="#5f8a3a" stroke="#8b2245" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="v-cabbage" viewBox="0 0 64 64">
+      <circle cx="32" cy="34" r="22" fill="#9cc56b"/>
+      <circle cx="32" cy="34" r="15" fill="#c2dd8f"/>
+      <path d="M32 12c-6 8-8 16-6 30M32 12c6 8 8 16 6 30M12 30c8 2 14 6 18 14M52 30c-8 2-14 6-18 14" stroke="#6f9d45" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="34" r="22" fill="none" stroke="#6f9d45" stroke-width="2"/>
+    </symbol>
+    <symbol id="v-garlic" viewBox="0 0 64 64">
+      <path d="M32 14c3 6 6 8 12 12 7 5 8 14 5 20-3 7-10 10-17 10s-14-3-17-10c-3-6-2-15 5-20 6-4 9-6 12-12z" fill="#f3ece0" stroke="#cbbda6" stroke-width="1.6"/>
+      <path d="M32 18c-4 8-6 18-4 36M32 18c4 8 6 18 4 36M24 26c-5 6-6 16-2 26M40 26c5 6 6 16 2 26" stroke="#d6c7ae" stroke-width="1.6" fill="none"/>
+      <path d="M32 6v10" stroke="#9db073" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v-cucumber" viewBox="0 0 64 64">
+      <rect x="8" y="24" width="48" height="16" rx="8" fill="#3f7d32" transform="rotate(-30 32 32)"/>
+      <rect x="12" y="27" width="40" height="5" rx="2.5" fill="#6aa34f" opacity=".7" transform="rotate(-30 32 32)"/>
+      <g fill="#cfe3b4" transform="rotate(-30 32 32)"><circle cx="18" cy="36" r="1"/><circle cx="26" cy="35" r="1"/><circle cx="34" cy="37" r="1"/><circle cx="42" cy="35" r="1"/><circle cx="48" cy="37" r="1"/></g>
+      <path d="M52 14c2-2 4-2 6-1" stroke="#7a5a2c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="v-tomato" viewBox="0 0 64 64">
+      <path d="M32 18c14 0 23 8 23 19 0 12-10 20-23 20S9 49 9 37c0-11 9-19 23-19z" fill="#e04a32"/>
+      <ellipse cx="22" cy="32" rx="6" ry="4" fill="#f07a63" opacity=".7"/>
+      <path d="M32 21l-8-4 5 6-9 2 10 1-3 6 5-5 5 5-2-6 9-1-9-2 5-6z" fill="#4f8a32"/>
+      <path d="M32 21v-9" stroke="#3c6f25" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="ОВОЩИ 05">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#fffdf8" stroke="#1f4d2b" stroke-width="2"/>
+        <path d="M11 22h18l-2 8H13z" fill="#1f4d2b"/>
+        <circle cx="16" cy="18" r="4.5" fill="#9cc56b"/>
+        <path d="M26 11 20 22h5z" fill="#e8742a"/>
+        <circle cx="22" cy="19" r="3.5" fill="#d89a4a"/>
+      </svg>
+      <b>ОВОЩИ <span>05</span></b>
+    </a>
+    <nav class="desk">
+      <a href="#catalog">Каталог</a>
+      <a href="#business">Для бизнеса</a>
+      <a href="#how">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="top-call" href="tel:+79884413586">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      Позвонить
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div class="hero-art" aria-hidden="true">
+            <svg width="230" height="120" viewBox="0 0 230 120">
+              <use href="#v-cabbage" x="80" y="0" width="70" height="70"/>
+              <use href="#v-carrot" x="38" y="8" width="62" height="62"/>
+              <use href="#v-beet" x="138" y="4" width="62" height="62"/>
+              <use href="#v-potato" x="22" y="38" width="56" height="56"/>
+              <use href="#v-onion" x="70" y="34" width="52" height="52"/>
+              <use href="#v-garlic" x="112" y="36" width="48" height="48"/>
+              <use href="#v-tomato" x="152" y="38" width="54" height="54"/>
+              <rect x="18" y="78" width="194" height="34" rx="5" fill="#1f4d2b"/>
+              <path d="M18 92h194" stroke="#2e6b3c" stroke-width="3"/>
+              <rect x="26" y="84" width="10" height="22" rx="2" fill="#2e6b3c"/>
+              <rect x="194" y="84" width="10" height="22" rx="2" fill="#2e6b3c"/>
+            </svg>
+          </div>
+          <h1>ОВОЩИ <span>05</span></h1>
+          <p class="tag"><i></i>Оптовые и розничные поставки<i></i></p>
+          <p class="slogan">Рынок в вашем телефоне</p>
+          <p class="lead">Свежие овощи напрямую от производителей. Махачкала.</p>
+          <div class="hero-btns">
+            <a class="btn btn-main" href="#catalog">Заказать</a>
+            <a class="btn btn-wa" id="heroWa" href="https://wa.me/79884413586" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+              Написать в WhatsApp
+            </a>
+          </div>
+          <div class="chips">
+            <span class="chip">Опт</span><span class="chip">Розница</span><span class="chip">Махачкала</span><span class="chip">Заказ в WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Каталог -->
+  <section id="catalog">
+    <div class="wrap">
+      <div class="kicker">Каталог</div>
+      <h2>Выберите овощи</h2>
+      <p class="sub">Цены на сайте - пример. Точную цену и вес мешка уточняйте у менеджера при заказе.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. Корзина -->
+  <section id="cart">
+    <div class="wrap">
+      <div class="kicker">Корзина</div>
+      <h2>Ваш заказ</h2>
+      <div class="cart-wrap">
+        <div class="cart" id="cartBox"></div>
+        <div class="cart">
+          <form class="order" id="orderForm" novalidate>
+            <div>
+              <div style="font-weight:700;color:var(--green);margin-bottom:8px">Тип заказа</div>
+              <div class="types">
+                <input type="radio" name="type" id="t-opt" value="Опт" checked>
+                <label for="t-opt">Опт<small>для бизнеса</small></label>
+                <input type="radio" name="type" id="t-rozn" value="Розница">
+                <label for="t-rozn">Розница<small>для дома</small></label>
+              </div>
+            </div>
+            <label class="f">Имя
+              <input type="text" id="fName" autocomplete="name" placeholder="Как к вам обращаться">
+            </label>
+            <label class="f">Телефон
+              <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="+7 ___ ___-__-__">
+            </label>
+            <label class="f">Адрес доставки
+              <input type="text" id="fAddr" autocomplete="street-address" placeholder="Улица, дом, ориентир">
+            </label>
+            <label class="f">Комментарий (необязательно)
+              <textarea id="fNote" placeholder="Удобное время, название магазина или кафе"></textarea>
+            </label>
+            <div class="err" id="err"></div>
+            <a class="btn btn-main" id="waGo" href="#" target="_blank" rel="noopener" style="display:none">Открыть WhatsApp с заказом</a>
+            <button type="submit" class="btn btn-wa">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+              Отправить заказ
+            </button>
+            <p class="note">Откроется WhatsApp с готовым текстом заказа. Останется нажать «Отправить». Менеджер подтвердит цену, вес и доставку.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Для бизнеса -->
+  <section id="business">
+    <div class="wrap">
+      <div class="biz">
+        <div class="kicker">Для бизнеса</div>
+        <h2>Поставки для магазинов, кафе и рынков</h2>
+        <p class="sub">Работаем с оптовыми покупателями. Для опта и постоянных клиентов - выгодные цены.</p>
+        <div class="who">
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>Магазинам</div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg>Кафе и ресторанам</div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L19 4H5zM5 10v10h14V10M3 10c0 2 2 3 3 3s3-1 3-3c0 2 2 3 3 3s3-1 3-3c0 2 2 3 3 3s3-1 3-3"/></svg>Рынкам</div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffb07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4v13h16zM8 7V4h8v3M4 12h16"/></svg>Постоянным клиентам</div>
+        </div>
+        <ul class="perks">
+          <li>Выгодные цены для опта и постоянных клиентов.</li>
+          <li>Овощи напрямую от производителей.</li>
+          <li>Объёмы, график поставок и условия - уточняйте у менеджера.</li>
+        </ul>
+        <a class="btn btn-main" id="bizWa" href="https://wa.me/79884413586" target="_blank" rel="noopener">Обсудить оптовые поставки</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Как заказать -->
+  <section id="how">
+    <div class="wrap">
+      <div class="kicker">Как заказать</div>
+      <h2>Три простых шага</h2>
+      <div class="steps">
+        <div class="stepc"><div class="n">1</div><div><h3>Выберите овощи</h3><p>В каталоге укажите количество в кг или мешках и нажмите «В корзину».</p></div></div>
+        <div class="stepc"><div class="n">2</div><div><h3>Заполните данные</h3><p>Имя, телефон, адрес и тип заказа: опт или розница.</p></div></div>
+        <div class="stepc"><div class="n">3</div><div><h3>Отправьте в WhatsApp</h3><p>Заказ уйдёт менеджеру готовым сообщением. Он подтвердит цену и доставку.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Доставка и контакты -->
+  <section id="contacts">
+    <div class="wrap">
+      <div class="kicker">Доставка и контакты</div>
+      <h2>Мы в Махачкале</h2>
+      <div class="contact">
+        <div class="ci">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1f4d2b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></div>
+          <div><div class="t">Город</div><div class="v">Махачкала</div></div>
+        </div>
+        <div class="ci">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1f4d2b" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+          <div><div class="t">Телефон и WhatsApp</div><a class="v" href="tel:+79884413586">8 988 441-35-86</a></div>
+        </div>
+        <div class="ci">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h14v10H1zM15 9h4l4 4v3h-8M5 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1"/></svg></div>
+          <div><div class="t">Условия и стоимость доставки</div><div class="v q">уточняйте</div></div>
+        </div>
+        <div class="ci">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4d2b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="t">Время работы</div><div class="v q">уточняйте</div></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:grid;gap:12px">
+        <a class="btn btn-wa" id="contactWa" href="https://wa.me/79884413586" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+79884413586">Позвонить: 8 988 441-35-86</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><b>ОВОЩИ 05</b> - рынок в вашем телефоне. Оптовые и розничные поставки овощей, Махачкала.<br>Цены на сайте указаны как пример и не являются публичной офертой.</div>
+</footer>
+
+<div class="bar" id="bar">
+  <a href="#cart"><span><span class="cnt" id="barCnt">0</span>Корзина</span><span class="go" id="barSum">0 ₽</span></a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WA = "79884413586";
+
+  // Цены и вес мешка - пример. Заменить на реальные данные заказчика.
+  var PRODUCTS = [
+    {id:"potato",   name:"Картофель", icon:"v-potato",   price:35,  bag:25},
+    {id:"onion",    name:"Лук",       icon:"v-onion",    price:30,  bag:20},
+    {id:"carrot",   name:"Морковь",   icon:"v-carrot",   price:40,  bag:25},
+    {id:"beet",     name:"Свекла",    icon:"v-beet",     price:35,  bag:25},
+    {id:"cabbage",  name:"Капуста",   icon:"v-cabbage",  price:30,  bag:30},
+    {id:"garlic",   name:"Чеснок",    icon:"v-garlic",   price:250, bag:10},
+    {id:"cucumber", name:"Огурцы",    icon:"v-cucumber", price:90,  bag:10},
+    {id:"tomato",   name:"Помидоры",  icon:"v-tomato",   price:120, bag:10}
+  ];
+
+  var cart = {};          // id -> {qty, unit}
+  var choice = {};        // id -> {qty, unit} в карточке каталога
+
+  function $(id){ return document.getElementById(id); }
+  function rub(n){ return Math.round(n).toLocaleString("ru-RU") + " ₽"; }
+  function find(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; }
+  function icon(id,size){ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" aria-hidden="true"><use href="#'+id+'"/></svg>'; }
+  function plural(n, a, b, c){
+    var m10=n%10, m100=n%100;
+    if (m10===1 && m100!==11) return a;
+    if (m10>=2 && m10<=4 && (m100<12 || m100>14)) return b;
+    return c;
+  }
+  function unitText(qty, unit){
+    return unit==="kg" ? qty+" кг" : qty+" "+plural(qty,"мешок","мешка","мешков");
+  }
+  function kgOf(p, it){ return it.unit==="kg" ? it.qty : it.qty * p.bag; }
+  function clamp(v){ v = parseInt(v,10); if (isNaN(v) || v<1) v=1; if (v>9999) v=9999; return v; }
+
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },1600);
+  }
+
+  // Каталог
+  function renderCatalog(){
+    var html="";
+    PRODUCTS.forEach(function(p){
+      choice[p.id] = {qty:1, unit:"kg"};
+      html += '<article class="prod" data-id="'+p.id+'">'+
+        '<div class="pic">'+icon(p.icon,64)+'</div>'+
+        '<div><h3>'+p.name+'</h3>'+
+          '<div class="price">'+p.price+' ₽ <small>/ кг</small><span class="badge">пример</span></div>'+
+          '<div class="bagnote">Мешок ~ '+p.bag+' кг (пример, уточняйте)</div>'+
+        '</div>'+
+        '<div class="controls">'+
+          '<div class="seg" role="group" aria-label="Единица">'+
+            '<button type="button" class="on" data-unit="kg">Килограммы</button>'+
+            '<button type="button" data-unit="bag">Мешки</button>'+
+          '</div>'+
+          '<div class="row">'+
+            '<div class="step"><button type="button" data-d="-1" aria-label="Меньше">−</button>'+
+              '<input type="number" min="1" value="1" inputmode="numeric" aria-label="Количество">'+
+              '<button type="button" data-d="1" aria-label="Больше">+</button></div>'+
+            '<button type="button" class="btn btn-main add">В корзину</button>'+
+          '</div>'+
+        '</div>'+
+      '</article>';
+    });
+    $("grid").innerHTML = html;
+  }
+
+  $("grid").addEventListener("click", function(e){
+    var card = e.target.closest(".prod"); if (!card) return;
+    var id = card.getAttribute("data-id"), c = choice[id];
+    var input = card.querySelector(".step input");
+    var u = e.target.closest("[data-unit]");
+    if (u){
+      c.unit = u.getAttribute("data-unit");
+      card.querySelectorAll(".seg button").forEach(function(b){ b.classList.toggle("on", b===u); });
+      return;
+    }
+    var d = e.target.closest("[data-d]");
+    if (d){
+      c.qty = clamp(c.qty + parseInt(d.getAttribute("data-d"),10));
+      input.value = c.qty; return;
+    }
+    var add = e.target.closest(".add");
+    if (add){
+      c.qty = clamp(input.value); input.value = c.qty;
+      var ex = cart[id];
+      if (ex && ex.unit===c.unit) ex.qty = clamp(ex.qty + c.qty);
+      else cart[id] = {qty:c.qty, unit:c.unit};
+      renderCart();
+      add.textContent = "Добавлено"; add.classList.add("done");
+      setTimeout(function(){ add.textContent="В корзину"; add.classList.remove("done"); },1200);
+      toast(find(id).name + ": " + unitText(c.qty, c.unit) + " в корзине");
+    }
+  });
+  $("grid").addEventListener("change", function(e){
+    if (!e.target.matches(".step input")) return;
+    var id = e.target.closest(".prod").getAttribute("data-id");
+    choice[id].qty = clamp(e.target.value); e.target.value = choice[id].qty;
+  });
+
+  // Корзина
+  function totals(){
+    var sum=0, n=0;
+    Object.keys(cart).forEach(function(id){
+      var p=find(id); sum += kgOf(p,cart[id]) * p.price; n++;
+    });
+    return {sum:sum, n:n};
+  }
+
+  function renderCart(){
+    var ids = Object.keys(cart), box = $("cartBox");
+    if (!ids.length){
+      box.innerHTML = '<div class="empty">Корзина пока пустая.<br>Добавьте овощи из каталога.'+
+        '<a class="btn btn-ghost" href="#catalog">Открыть каталог</a></div>';
+    } else {
+      var html="";
+      ids.forEach(function(id){
+        var p=find(id), it=cart[id], kg=kgOf(p,it);
+        html += '<div class="citem" data-id="'+id+'">'+
+          '<div class="mini">'+icon(p.icon,36)+'</div>'+
+          '<div><div class="nm">'+p.name+'</div><div class="meta">'+p.price+' ₽/кг'+(it.unit==="bag" ? ' · ~'+kg+' кг' : '')+'</div></div>'+
+          '<div class="sum">~ '+rub(kg*p.price)+'</div>'+
+          '<div class="ctl">'+
+            '<div style="display:flex;align-items:center;gap:8px">'+
+              '<div class="step"><button type="button" data-d="-1" aria-label="Меньше">−</button>'+
+              '<input type="number" min="1" value="'+it.qty+'" inputmode="numeric" aria-label="Количество">'+
+              '<button type="button" data-d="1" aria-label="Больше">+</button></div>'+
+              '<span class="meta">'+(it.unit==="kg" ? "кг" : plural(it.qty,"мешок","мешка","мешков"))+'</span>'+
+            '</div>'+
+            '<button type="button" class="rm">Убрать</button>'+
+          '</div>'+
+        '</div>';
+      });
+      var t = totals();
+      html += '<div class="total"><div>Примерная сумма<small>по ценам-примерам, без доставки</small></div><b>~ '+rub(t.sum)+'</b></div>';
+      box.innerHTML = html;
+    }
+    var t2 = totals();
+    $("barCnt").textContent = t2.n;
+    $("barSum").textContent = "~ " + rub(t2.sum);
+    $("bar").classList.toggle("show", t2.n>0);
+  }
+
+  $("cartBox").addEventListener("click", function(e){
+    var row = e.target.closest(".citem"); if (!row) return;
+    var id = row.getAttribute("data-id");
+    if (e.target.closest(".rm")){ delete cart[id]; renderCart(); return; }
+    var d = e.target.closest("[data-d]");
+    if (d){
+      var nq = cart[id].qty + parseInt(d.getAttribute("data-d"),10);
+      if (nq < 1){ delete cart[id]; } else { cart[id].qty = clamp(nq); }
+      renderCart();
+    }
+  });
+  $("cartBox").addEventListener("change", function(e){
+    if (!e.target.matches(".step input")) return;
+    var id = e.target.closest(".citem").getAttribute("data-id");
+    cart[id].qty = clamp(e.target.value); renderCart();
+  });
+
+  // Отправка в WhatsApp
+  function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+  $("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("err"); err.textContent = "";
+    var ids = Object.keys(cart);
+    var name = $("fName").value.trim(), phone = $("fPhone").value.trim(),
+        addr = $("fAddr").value.trim(), note = $("fNote").value.trim();
+    var type = document.querySelector('input[name="type"]:checked').value;
+
+    if (!ids.length){ err.textContent = "Добавьте в корзину хотя бы один товар."; location.hash="#catalog"; return; }
+    if (!name){ err.textContent = "Укажите имя."; $("fName").focus(); return; }
+    if (phone.replace(/\D/g,"").length < 10){ err.textContent = "Укажите телефон полностью."; $("fPhone").focus(); return; }
+    if (!addr){ err.textContent = "Укажите адрес доставки."; $("fAddr").focus(); return; }
+
+    var lines = ["Здравствуйте. Заказ с сайта ОВОЩИ 05", "", "Тип заказа: " + type, ""];
+    ids.forEach(function(id, i){
+      var p=find(id), it=cart[id], kg=kgOf(p,it);
+      lines.push((i+1) + ". " + p.name + " - " + unitText(it.qty,it.unit) + (it.unit==="bag" ? " (~"+kg+" кг)" : ""));
+    });
+    lines.push("", "Примерная сумма: ~ " + rub(totals().sum) + " (по ценам с сайта, уточнить)");
+    lines.push("", "Имя: " + name, "Телефон: " + phone, "Адрес: " + addr);
+    if (note) lines.push("Комментарий: " + note);
+
+    var url = waLink(lines.join("\n")), go = $("waGo");
+    go.href = url; go.style.display = "flex";
+    var w = null; try { w = window.open(url, "_blank"); } catch(x) {}
+    if (!w) { err.textContent = ""; go.scrollIntoView({block:"center", behavior:"smooth"}); }
+  });
+
+  // Кнопки "Написать в WhatsApp"
+  $("heroWa").href = waLink("Здравствуйте. Хочу узнать цены на овощи.");
+  $("contactWa").href = waLink("Здравствуйте. У меня вопрос по заказу овощей.");
+  $("bizWa").href = waLink("Здравствуйте. Интересуют оптовые поставки овощей для бизнеса.");
+
+  renderCatalog();
+  renderCart();
+})();
+</script>
+</body>
+</html>
