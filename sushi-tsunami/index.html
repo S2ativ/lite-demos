@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sushi Tsunami - суши-бар</title>
+<meta name="description" content="Демо-сайт суши-бара Sushi Tsunami. Меню, корзина и заказ в WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1420">
+<style>
+  :root{
+    --bg:#0b1420; --bg-2:#111d2c; --card:#152335; --line:#22344a;
+    --coral:#ff6b5b; --coral-2:#e8513f; --white:#fff; --ink:#e9eef4; --muted:#9fb0c3;
+    --r:18px;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;padding-bottom:90px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  section{padding:48px 0}
+  h1,h2,h3{margin:0;line-height:1.1;color:var(--white)}
+  h2{font-size:30px;letter-spacing:-.01em}
+  .eyebrow{color:var(--coral);font-weight:700;font-size:15px;margin-bottom:6px}
+  .sub{color:var(--muted);margin:10px 0 0}
+  .demo{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,107,91,.15);color:var(--coral);padding:2px 7px;border-radius:6px;vertical-align:2px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .1s, background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-c{background:var(--coral);color:#fff}
+  .btn-c:hover{background:var(--coral-2)}
+  .btn-w{background:#fff;color:var(--bg)}
+  .btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="seigaiha" width="40" height="20" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#ff6b5b" stroke-opacity=".16" stroke-width="1.4">
+        <path d="M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0"/>
+        <path d="M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0"/>
+        <path d="M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0"/>
+      </g>
+    </pattern>
+    <symbol id="d-roll" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="62" rx="30" ry="6" fill="#000" opacity=".25"/>
+      <circle cx="40" cy="40" r="26" fill="#1b2a1f"/>
+      <circle cx="40" cy="40" r="22" fill="#f6f3ec"/>
+      <circle cx="40" cy="40" r="12" fill="var(--f1,#ff8a65)"/>
+      <circle cx="35" cy="37" r="5" fill="var(--f2,#9ccc65)"/>
+      <circle cx="45" cy="44" r="4" fill="var(--f3,#fff8e1)"/>
+      <g fill="#e6dfd1"><circle cx="28" cy="28" r="1.2"/><circle cx="52" cy="30" r="1.2"/><circle cx="30" cy="54" r="1.2"/><circle cx="54" cy="50" r="1.2"/></g>
+    </symbol>
+    <symbol id="d-baked" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="64" rx="30" ry="6" fill="#000" opacity=".25"/>
+      <rect x="14" y="38" width="52" height="22" rx="8" fill="#f6f3ec"/>
+      <rect x="14" y="44" width="52" height="5" fill="#1b2a1f" opacity=".85"/>
+      <path d="M12 40c0-12 10-18 28-18s28 6 28 18c0 3-3 4-6 3-6-2-9 2-14 1s-6-4-10-3-6 4-12 3-8-3-14-1z" fill="var(--f1,#f4a259)"/>
+      <path d="M20 30c4-3 8-4 12-3M44 28c5 0 9 1 12 3" stroke="#c86b28" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <g fill="#7a3d12" opacity=".5"><circle cx="30" cy="34" r="1.5"/><circle cx="48" cy="32" r="1.5"/><circle cx="56" cy="36" r="1.3"/></g>
+    </symbol>
+    <symbol id="d-sushi" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="62" rx="30" ry="6" fill="#000" opacity=".25"/>
+      <ellipse cx="40" cy="50" rx="26" ry="11" fill="#f6f3ec"/>
+      <path d="M12 44c4-12 20-16 30-15 14 1 26 6 26 13 0 4-6 6-14 6H22c-8 0-11-2-10-4z" fill="var(--f1,#ff8a65)"/>
+      <path d="M24 38c6-4 12-5 18-4M34 44c8-4 16-5 24-3" stroke="var(--f2,#ffd2c2)" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".8"/>
+    </symbol>
+    <symbol id="d-gunkan" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="64" rx="28" ry="6" fill="#000" opacity=".25"/>
+      <rect x="16" y="34" width="48" height="26" rx="12" fill="#1b2a1f"/>
+      <ellipse cx="40" cy="34" rx="24" ry="8" fill="var(--f1,#ff7043)"/>
+      <g fill="var(--f2,#ffab91)"><circle cx="30" cy="33" r="2.2"/><circle cx="38" cy="31" r="2.2"/><circle cx="46" cy="33" r="2.2"/><circle cx="52" cy="35" r="2"/><circle cx="34" cy="36" r="2"/><circle cx="43" cy="36" r="2"/></g>
+    </symbol>
+    <symbol id="d-set" viewBox="0 0 80 80">
+      <rect x="6" y="30" width="68" height="32" rx="6" fill="#8b5a2b"/>
+      <rect x="6" y="56" width="68" height="6" rx="3" fill="#6b4220"/>
+      <g><circle cx="20" cy="40" r="9" fill="#1b2a1f"/><circle cx="20" cy="40" r="7" fill="#f6f3ec"/><circle cx="20" cy="40" r="3.5" fill="#ff8a65"/></g>
+      <g><circle cx="40" cy="40" r="9" fill="#1b2a1f"/><circle cx="40" cy="40" r="7" fill="#f6f3ec"/><circle cx="40" cy="40" r="3.5" fill="#9ccc65"/></g>
+      <g><circle cx="60" cy="40" r="9" fill="#1b2a1f"/><circle cx="60" cy="40" r="7" fill="#f6f3ec"/><circle cx="60" cy="40" r="3.5" fill="#ef5350"/></g>
+      <ellipse cx="22" cy="24" rx="12" ry="6" fill="#f6f3ec"/><path d="M12 22c6-6 16-5 22 0" fill="#ff8a65"/>
+      <ellipse cx="54" cy="24" rx="12" ry="6" fill="#f6f3ec"/><path d="M44 22c6-6 16-5 22 0" fill="#f4a259"/>
+    </symbol>
+    <symbol id="d-drink" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="68" rx="18" ry="4" fill="#000" opacity=".25"/>
+      <path d="M24 16h32l-4 50H28z" fill="#fff" opacity=".14" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M26 30h28l-3 34H29z" fill="var(--f1,#ff6b5b)" opacity=".85"/>
+      <circle cx="36" cy="40" r="2" fill="#fff" opacity=".6"/><circle cx="44" cy="48" r="1.6" fill="#fff" opacity=".6"/>
+      <path d="M46 8l-6 30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+  .top{position:sticky;top:0;z-index:30;background:rgba(11,20,32,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;color:#fff;letter-spacing:.01em}
+  .logo span{color:var(--coral)}
+  .top nav{display:none;gap:22px}
+  .top nav a{text-decoration:none;color:var(--muted);font-weight:600}
+  .top nav a:hover{color:#fff}
+  .cartbtn{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+  .cartbtn b{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--coral);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center}
+  .cartbtn b.on{display:flex}
+  @media (min-width:900px){.top nav{display:flex}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Sushi Tsunami">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6b5b"/><path d="M6 26c4-1 6-6 6-10 2 4 6 6 10 5-3-3-3-9 2-12 0 6 5 10 10 11-1 5-6 9-14 9S8 30 6 26z" fill="#fff"/></svg>
+      Sushi <span>Tsunami</span>
+    </a>
+    <nav><a href="#menu">Меню</a><a href="#promo">Акции</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+    <a class="cartbtn" href="#cart" aria-label="Корзина">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+      <b id="topCnt">0</b>
+    </a>
+  </div>
+</header>
+
+<!-- 1. Первый экран -->
+<style>
+  .hero{position:relative;overflow:hidden;padding:0;min-height:calc(100svh - 60px);display:flex;align-items:center}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%, #1a2c44 0%, var(--bg) 60%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cg fill='none' stroke='%23ff6b5b' stroke-opacity='.12' stroke-width='1.3'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(to bottom, transparent 30%, #000 100%);mask-image:linear-gradient(to bottom, transparent 30%, #000 100%)}
+  .hero .wrap{position:relative;width:100%;padding-top:28px;padding-bottom:120px;display:grid;gap:22px}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art svg{width:min(78vw,360px);height:auto;animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .hero h1{font-size:clamp(46px,13vw,92px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-align:center}
+  .hero h1 span{color:var(--coral);display:block}
+  .hero .slogan{text-align:center;font-size:19px;color:var(--ink);margin:0}
+  .hero .slogan small{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+  .hero-btns{display:grid;gap:12px}
+  .waves{position:absolute;left:0;right:0;bottom:-2px;height:110px;pointer-events:none}
+  .waves svg{position:absolute;bottom:0;width:200%;height:100%}
+  .w1{animation:drift 14s linear infinite}
+  .w2{animation:drift 9s linear infinite reverse;opacity:.9}
+  @keyframes drift{to{transform:translateX(-50%)}}
+  @media (min-width:900px){
+    .hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center;padding-bottom:140px}
+    .hero-art{order:2}
+    .hero h1,.hero .slogan{text-align:left}
+    .hero-btns{grid-template-columns:1fr 1fr;max-width:520px}
+  }
+</style>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 260">
+        <circle cx="180" cy="120" r="110" fill="#ff6b5b" opacity=".12"/>
+        <circle cx="180" cy="120" r="78" fill="#ff6b5b" opacity=".18"/>
+        <path d="M30 170c40-8 62-50 60-92 18 38 58 58 100 48-30-26-32-84 18-112-4 60 50 100 112 104-12 52-70 90-150 90S60 200 30 170z" fill="#fff" opacity=".92"/>
+        <path d="M70 176c28-6 44-30 46-58 12 22 34 34 60 30" stroke="#ff6b5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M150 196c30-2 60-14 84-40" stroke="#ff6b5b" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <g transform="translate(222 150)"><use href="#d-roll" width="96" height="96"/></g>
+        <g transform="translate(150 172)"><use href="#d-sushi" width="84" height="84"/></g>
+        <g transform="translate(56 176)"><use href="#d-roll" width="78" height="78" style="--f1:#ef5350;--f2:#ffcc80"/></g>
+      </svg>
+    </div>
+    <div>
+      <h1>Sushi <span>Tsunami</span></h1>
+      <p class="slogan" style="margin-top:14px">Волна вкуса в каждом ролле<small>Суши-бар, Чечня. Заказ в пару касаний через WhatsApp.</small></p>
+      <div class="hero-btns" style="margin-top:22px">
+        <a class="btn btn-c" href="#menu">Смотреть меню</a>
+        <a class="btn btn-o" id="heroWa" href="#" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Заказать в WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 60c60-30 120-30 180 0s120 30 180 0 120-30 180 0 120 30 180 0 120-30 180 0 120 30 180 0 120-30 180 0 120 30 180 0v50H0z" fill="#ff6b5b" opacity=".25"/></svg>
+    <svg class="w2" viewBox="0 0 1440 110" preserveAspectRatio="none"><path d="M0 78c45-22 90-22 135 0s90 22 135 0 90-22 135 0 90 22 135 0 90-22 135 0 90 22 135 0 90-22 135 0 90 22 135 0 90-22 135 0 90 22 135 0 90-22 90-10v42H0z" fill="#111d2c"/></svg>
+  </div>
+</section>
+
+<!-- 2. Меню -->
+<style>
+  #menu{background:var(--bg-2)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:20px -18px 0;padding:4px 18px 10px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+  .tabs button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+  .it{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;animation:pop .4s ease both}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}}
+  .it .pic{width:92px;height:92px;border-radius:14px;background:radial-gradient(circle at 50% 40%, #213650, #18283b);display:flex;align-items:center;justify-content:center}
+  .it h3{font-size:18px}
+  .it .comp{color:var(--muted);font-size:14px;margin:4px 0 6px;line-height:1.35}
+  .it .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .it .w{color:var(--muted);font-size:13px}
+  .it .p{font-size:19px;font-weight:800;color:#fff;white-space:nowrap}
+  .it .add{grid-column:1/-1;min-height:48px;font-size:16px;border-radius:12px}
+  .it .add.done{background:#fff;color:var(--bg)}
+  .qty{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;background:var(--bg-2);border-radius:12px;border:1px solid var(--line)}
+  .qty button{width:48px;height:48px;border:0;background:transparent;color:#fff;font-size:24px;font-weight:700;cursor:pointer}
+  .qty span{font-weight:800;font-size:17px}
+  @media (min-width:700px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:1000px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.it{grid-template-columns:minmax(0,1fr)}.it .pic{width:100%;height:150px}}
+</style>
+<section id="menu">
+  <div class="wrap">
+    <div class="eyebrow">Меню</div>
+    <h2>Выберите, что заказать</h2>
+    <p class="sub">Блюда, вес и цены на этом сайте <span class="demo">демо</span>, настоящее меню заменим.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<!-- 3. Корзина -->
+<style>
+  .cart-grid{display:grid;gap:16px;margin-top:20px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+  .empty{text-align:center;color:var(--muted);padding:20px 6px}
+  .empty .btn{max-width:240px;margin:14px auto 0}
+  .ci{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .ci:last-of-type{border-bottom:0}
+  .ci .mini{width:52px;height:52px;border-radius:12px;background:#1b2d43;display:flex;align-items:center;justify-content:center}
+  .ci .n{font-weight:700;color:#fff}
+  .ci .s{font-size:13px;color:var(--muted)}
+  .ci .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px}
+  .ci .step button{width:40px;height:44px;border:0;background:transparent;color:#fff;font-size:20px;font-weight:700;cursor:pointer}
+  .ci .step span{min-width:22px;text-align:center;font-weight:800}
+  .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:2px solid var(--line)}
+  .sum b{font-size:26px;color:#fff}
+  .sum small{display:block;color:var(--muted);font-size:13px}
+  form{display:grid;gap:14px}
+  label{display:grid;gap:6px;font-weight:700;font-size:15px;color:#fff}
+  input,textarea{font:inherit;font-size:16px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:#fff;width:100%}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--coral);outline-offset:1px}
+  .err{color:#ff9b8f;font-weight:600;font-size:14px;min-height:1em}
+  .note{color:var(--muted);font-size:13px;text-align:center;margin:0}
+  @media (min-width:900px){.cart-grid{grid-template-columns:1.1fr 1fr;align-items:start}}
+</style>
+<section id="cart">
+  <div class="wrap">
+    <div class="eyebrow">Корзина</div>
+    <h2>Ваш заказ</h2>
+    <div class="cart-grid">
+      <div class="box" id="cartBox"></div>
+      <div class="box">
+        <form id="orderForm" novalidate>
+          <label>Имя<input id="fName" type="text" autocomplete="name" placeholder="Как к вам обращаться"></label>
+          <label>Адрес доставки<input id="fAddr" type="text" autocomplete="street-address" placeholder="Улица, дом, подъезд"></label>
+          <label>Комментарий<textarea id="fNote" placeholder="Например: без васаби, позвонить за 10 минут"></textarea></label>
+          <div class="err" id="err"></div>
+          <button class="btn btn-c" type="submit">Оформить</button>
+          <a class="btn btn-w" id="waGo" href="#" target="_blank" rel="noopener" style="display:none">Открыть WhatsApp с заказом</a>
+          <p class="note">Откроется WhatsApp с готовым текстом. Останется нажать «Отправить». Данные никуда больше не уходят.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Акции -->
+<style>
+  #promo{background:var(--bg-2)}
+  .promos{display:grid;gap:12px;margin-top:20px}
+  .pr{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px;background:var(--card);border:1px solid var(--line)}
+  .pr::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,107,91,.12)}
+  .pr .big{font-size:34px;font-weight:900;color:var(--coral);line-height:1}
+  .pr h3{font-size:19px;margin-top:8px}
+  .pr p{color:var(--muted);margin:6px 0 0;position:relative;z-index:1}
+  .pr.hot{background:var(--coral);border-color:var(--coral)}
+  .pr.hot .big,.pr.hot h3{color:#fff}.pr.hot p{color:#fff;opacity:.9}
+  .pr.hot::after{background:rgba(255,255,255,.15)}
+  @media (min-width:700px){.promos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="promo">
+  <div class="wrap">
+    <div class="eyebrow">Акции</div>
+    <h2>Выгодные предложения</h2>
+    <p class="sub">Это примеры акций <span class="demo">демо</span>. Настоящие условия уточняйте, их добавим на сайт.</p>
+    <div class="promos">
+      <div class="pr hot reveal"><div class="big">-10%</div><h3>На самовывоз</h3><p>Пример акции. Условия уточняйте.</p></div>
+      <div class="pr reveal"><div class="big">+1</div><h3>Ролл в подарок</h3><p>Пример: при заказе от определённой суммы. Условия уточняйте.</p></div>
+      <div class="pr reveal"><div class="big">-15%</div><h3>В день рождения</h3><p>Пример акции. Условия уточняйте.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Доставка и оплата -->
+<style>
+  .info{display:grid;gap:12px;margin-top:20px}
+  .inf{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .inf .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,107,91,.14);display:flex;align-items:center;justify-content:center}
+  .inf .t{color:var(--muted);font-size:13px;font-weight:600}
+  .inf .v{color:#fff;font-weight:700;font-size:17px}
+  .inf a.v{text-decoration:none}
+  @media (min-width:700px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="delivery">
+  <div class="wrap">
+    <div class="eyebrow">Доставка и оплата</div>
+    <h2>Как получить заказ</h2>
+    <div class="info">
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h14v10H1zM15 9h4l4 4v3h-8"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div><div class="t">Доставка: зона, время и стоимость</div><div class="v" id="cDelivery"></div></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><div><div class="t">Самовывоз</div><div class="v" id="cPickup"></div></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><div class="t">Оплата</div><div class="v" id="cPay"></div></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="t">Минимальная сумма заказа</div><div class="v" id="cMin"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Контакты -->
+<section id="contacts" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="eyebrow">Контакты</div>
+    <h2>Мы на связи</h2>
+    <div class="info">
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ff6b5b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></div><div><div class="t">Адрес</div><div class="v" id="cAddr"></div></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="t">Часы работы</div><div class="v" id="cHours"></div></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#ff6b5b" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div><div><div class="t">Телефон и WhatsApp</div><a class="v" id="cPhone" href="#"></a></div></div>
+      <div class="inf reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b5b" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff6b5b"/></svg></div><div><div class="t">Instagram</div><a class="v" id="cInsta" href="#" target="_blank" rel="noopener"></a></div></div>
+    </div>
+    <div style="margin-top:16px;max-width:520px"><a class="btn btn-c" id="contactWa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+  </div>
+</section>
+
+<style>
+  footer{padding:28px 0 34px;text-align:center;color:var(--muted);font-size:13px;position:relative}
+  footer b{color:#fff}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,20,32,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
+  .bar.show{transform:none}
+  .bar a{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;background:var(--coral);color:#fff;text-decoration:none;border-radius:14px;padding:12px 16px;min-height:54px;font-weight:700}
+  .bar .c{background:#fff;color:var(--coral);border-radius:999px;padding:1px 9px;margin-right:8px;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);opacity:0;z-index:50;background:#fff;color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;transition:all .25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer>
+  <div class="wrap"><b>Sushi Tsunami</b> - суши-бар. Демо-версия сайта: блюда, цены и акции примерные.</div>
+</footer>
+<div class="bar" id="bar"><a href="#cart"><span><span class="c" id="barCnt">0</span>Корзина</span><span id="barSum">0 ₽</span></a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Данные заведения: заменить на настоящие =====
+const CONFIG = {
+  phone: "",            // номер для WhatsApp, только цифры, например "79280000000"
+  phoneText: "уточняйте", // как показывать номер на сайте, например "8 928 000-00-00"
+  address: "уточняйте",
+  hours: "уточняйте",
+  instagram: "",        // ник без @, например "sushi_tsunami"
+  delivery: "уточняйте",
+  pickup: "уточняйте",
+  pay: "уточняйте",
+  minOrder: "уточняйте"
+};
+
+// Меню: всё примерное (демо)
+const MENU = [
+  {cat:"Роллы", items:[
+    {n:"Филадельфия", c:"Лосось, сливочный сыр, огурец, рис, нори", w:"250 г", p:490, s:"d-roll", v:"--f1:#ff8a65;--f2:#9ccc65;--f3:#fff8e1"},
+    {n:"Калифорния", c:"Краб, авокадо, огурец, икра масаго", w:"240 г", p:420, s:"d-roll", v:"--f1:#ef9a9a;--f2:#aed581;--f3:#ff7043"},
+    {n:"Дракон", c:"Угорь, авокадо, сливочный сыр, соус унаги", w:"270 г", p:590, s:"d-roll", v:"--f1:#8d6e63;--f2:#aed581;--f3:#fff8e1"},
+    {n:"Сяке маки", c:"Лосось, рис, нори", w:"120 г", p:260, s:"d-roll", v:"--f1:#ff8a65;--f2:#ff8a65;--f3:#ffab91"},
+    {n:"Каппа маки", c:"Огурец, кунжут, рис, нори", w:"120 г", p:180, s:"d-roll", v:"--f1:#9ccc65;--f2:#c5e1a5;--f3:#f1f8e9"}
+  ]},
+  {cat:"Запечённые", items:[
+    {n:"Запечённый с лососем", c:"Лосось, сливочный сыр, огурец, сырная шапка", w:"260 г", p:450, s:"d-baked", v:"--f1:#f4a259"},
+    {n:"Запечённый с крабом", c:"Краб, огурец, сырная шапка, соус спайси", w:"250 г", p:410, s:"d-baked", v:"--f1:#f6b26b"},
+    {n:"Запечённый с угрём", c:"Угорь, сливочный сыр, шапка, соус унаги", w:"260 г", p:520, s:"d-baked", v:"--f1:#d9822b"}
+  ]},
+  {cat:"Суши", items:[
+    {n:"Нигири с лососем", c:"Лосось, рис", w:"40 г", p:150, s:"d-sushi", v:"--f1:#ff8a65;--f2:#ffd2c2"},
+    {n:"Нигири с тунцом", c:"Тунец, рис", w:"40 г", p:170, s:"d-sushi", v:"--f1:#e53950;--f2:#ff8a9a"},
+    {n:"Нигири с угрём", c:"Угорь, рис, соус унаги", w:"40 г", p:170, s:"d-sushi", v:"--f1:#8d5a3b;--f2:#c19a7a"},
+    {n:"Гункан с икрой масаго", c:"Икра масаго, рис, нори", w:"40 г", p:140, s:"d-gunkan", v:"--f1:#ff7043;--f2:#ffab91"}
+  ]},
+  {cat:"Сеты", items:[
+    {n:"Сет «Цунами»", c:"32 шт: Филадельфия, Калифорния, запечённый с лососем, Дракон", w:"1100 г", p:2490, s:"d-set", v:""},
+    {n:"Сет «Филадельфия»", c:"24 шт: три вида Филадельфии", w:"750 г", p:1890, s:"d-set", v:""},
+    {n:"Сет «Запечённый»", c:"24 шт: запечённые с лососем, крабом и угрём", w:"780 г", p:1790, s:"d-set", v:""}
+  ]},
+  {cat:"Напитки", items:[
+    {n:"Морс ягодный", c:"Клюква, брусника", w:"0,5 л", p:150, s:"d-drink", v:"--f1:#c62848"},
+    {n:"Лимонад мандарин", c:"Домашний лимонад", w:"0,5 л", p:160, s:"d-drink", v:"--f1:#ffa040"},
+    {n:"Зелёный чай", c:"Чайник", w:"0,4 л", p:120, s:"d-drink", v:"--f1:#9ccc65"},
+    {n:"Кола", c:"Газированный напиток", w:"0,5 л", p:120, s:"d-drink", v:"--f1:#5d2f1a"}
+  ]}
+];
+
+{
+  const $ = id => document.getElementById(id);
+  const rub = n => n.toLocaleString("ru-RU") + "\u00a0₽";
+  const all = {};
+  MENU.forEach((g,gi) => g.items.forEach((it,ii) => { it.id = gi + "-" + ii; all[it.id] = it; }));
+  const cart = {};
+  let cat = 0;
+
+  const pic = (it, size) => '<svg width="'+size+'" height="'+size+'" viewBox="0 0 80 80" style="'+it.v+'" aria-hidden="true"><use href="#'+it.s+'"/></svg>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // WhatsApp
+  const wa = text => "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(text);
+  $("heroWa").href = wa("Здравствуйте. Хочу сделать заказ в Sushi Tsunami.");
+  $("contactWa").href = wa("Здравствуйте. У меня вопрос.");
+
+  // Контакты и доставка из CONFIG
+  $("cAddr").textContent = CONFIG.address;
+  $("cHours").textContent = CONFIG.hours;
+  $("cPhone").textContent = CONFIG.phoneText;
+  if (CONFIG.phone) $("cPhone").href = "tel:+" + CONFIG.phone; else $("cPhone").removeAttribute("href");
+  if (CONFIG.instagram) { $("cInsta").textContent = "@" + CONFIG.instagram; $("cInsta").href = "https://instagram.com/" + CONFIG.instagram; }
+  else { $("cInsta").textContent = "уточняйте"; $("cInsta").removeAttribute("href"); }
+  $("cDelivery").textContent = CONFIG.delivery;
+  $("cPickup").textContent = CONFIG.pickup;
+  $("cPay").textContent = CONFIG.pay;
+  $("cMin").textContent = CONFIG.minOrder;
+
+  // Меню
+  function renderTabs(){
+    $("tabs").innerHTML = MENU.map((g,i) => '<button type="button" role="tab" data-c="'+i+'" class="'+(i===cat?"on":"")+'" aria-selected="'+(i===cat)+'">'+esc(g.cat)+'</button>').join("");
+  }
+  function renderItems(){
+    $("items").innerHTML = MENU[cat].items.map((it,i) => {
+      const q = cart[it.id] || 0;
+      const ctl = q ? '<div class="qty"><button type="button" data-m="'+it.id+'" aria-label="Меньше">−</button><span>'+q+' шт</span><button type="button" data-p="'+it.id+'" aria-label="Больше">+</button></div>'
+                    : '<button type="button" class="btn btn-c add" data-a="'+it.id+'">В корзину</button>';
+      return '<article class="it" style="animation-delay:'+(i*50)+'ms">'+
+        '<div class="pic">'+pic(it,78)+'</div>'+
+        '<div><h3>'+esc(it.n)+'</h3><div class="comp">'+esc(it.c)+'</div>'+
+        '<div class="meta"><span class="w">'+esc(it.w)+' · <span class="demo">демо</span></span><span class="p">'+rub(it.p)+'</span></div></div>'+
+        ctl+'</article>';
+    }).join("");
+  }
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    cat = +b.dataset.c; renderTabs(); renderItems();
+    b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+  });
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]"), p = e.target.closest("[data-p]"), m = e.target.closest("[data-m]"), r = e.target.closest("[data-r]");
+    if (a){ cart[a.dataset.a] = 1; toast(all[a.dataset.a].n + " в корзине"); }
+    else if (p){ cart[p.dataset.p] = (cart[p.dataset.p]||0) + 1; }
+    else if (m){ const id = m.dataset.m; cart[id]--; if (cart[id] < 1) delete cart[id]; }
+    else if (r){ delete cart[r.dataset.r]; }
+    else return;
+    renderItems(); renderCart();
+  });
+
+  // Корзина
+  function total(){ let s=0, n=0; for (const id in cart){ s += all[id].p * cart[id]; n += cart[id]; } return {s, n}; }
+  function renderCart(){
+    const ids = Object.keys(cart), t = total();
+    if (!ids.length){
+      $("cartBox").innerHTML = '<div class="empty">Корзина пока пустая.<br>Добавьте блюда из меню.<a class="btn btn-c" href="#menu">Открыть меню</a></div>';
+    } else {
+      $("cartBox").innerHTML = ids.map(id => { const it = all[id];
+        return '<div class="ci"><div class="mini">'+pic(it,44)+'</div>'+
+          '<div><div class="n">'+esc(it.n)+'</div><div class="s">'+rub(it.p)+' · '+esc(it.w)+'</div>'+
+          '<button type="button" data-r="'+id+'" style="border:0;background:none;color:var(--coral);font:inherit;font-size:13px;font-weight:700;padding:6px 0;cursor:pointer">Убрать</button></div>'+
+          '<div class="step"><button type="button" data-m="'+id+'" aria-label="Меньше">−</button><span>'+cart[id]+'</span><button type="button" data-p="'+id+'" aria-label="Больше">+</button></div></div>';
+      }).join("") + '<div class="sum"><div>Итого<small>без доставки, цены демо</small></div><b>'+rub(t.s)+'</b></div>';
+    }
+    $("topCnt").textContent = t.n; $("topCnt").classList.toggle("on", t.n > 0);
+    $("barCnt").textContent = t.n; $("barSum").textContent = rub(t.s);
+    $("bar").classList.toggle("show", t.n > 0);
+  }
+
+  // Оформление
+  $("orderForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const err = $("err"), ids = Object.keys(cart);
+    const name = $("fName").value.trim(), addr = $("fAddr").value.trim(), note = $("fNote").value.trim();
+    err.textContent = "";
+    if (!ids.length){ err.textContent = "Добавьте в корзину хотя бы одно блюдо."; return; }
+    if (!name){ err.textContent = "Укажите имя."; $("fName").focus(); return; }
+    if (!addr){ err.textContent = "Укажите адрес доставки."; $("fAddr").focus(); return; }
+    const lines = ["Здравствуйте. Заказ с сайта Sushi Tsunami", ""];
+    ids.forEach((id,i) => { const it = all[id]; lines.push((i+1)+". "+it.n+" x "+cart[id]+" = "+(it.p*cart[id])+" ₽"); });
+    lines.push("", "Итого: "+total().s+" ₽", "", "Имя: "+name, "Адрес: "+addr);
+    if (note) lines.push("Комментарий: "+note);
+    const url = wa(lines.join("\n")), go = $("waGo");
+    go.href = url; go.style.display = "flex";
+    let w = null; try { w = window.open(url, "_blank"); } catch(x) {}
+    if (!w) go.scrollIntoView({block:"center", behavior:"smooth"});
+  });
+
+  function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1500); }
+
+  // Появление блоков при прокрутке
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.15}) : null;
+  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  renderTabs(); renderItems(); renderCart();
+}
+</script>
+</body>
+</html>
